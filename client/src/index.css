@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-plum-950: #180933;
+  --color-plum-900: #26104D;
+  --color-plum-800: #36196A;
+  --color-plum-700: #4C258F;
+  --color-plum-600: #6833BF;
+  --color-plum-100: #EFEAF9;
+  --color-plum-50: #F7F5FC;
+
+  --color-ruas-crimson: #A3195B;
+  --color-ruas-vermilion: #D9381E;
+  --color-ruas-orange: #F26419;
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #F6F4FA;
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-solid: #FFFFFF;
+  --surface-subtle: #F1EDF8;
+  --border-subtle: rgba(42, 18, 84, 0.09);
+  --text-primary: #1B0D36;
+  --text-secondary: #53466E;
+  --text-muted: #7C7194;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #0D0818;
+  --surface-card: rgba(24, 15, 42, 0.86);
+  --surface-solid: #170E29;
+  --surface-subtle: #21153A;
+  --border-subtle: rgba(203, 183, 255, 0.12);
+  --text-primary: #F5F1FF;
+  --text-secondary: #C6B9E3;
+  --text-muted: #8F81B0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  background-image:
+    radial-gradient(at 8% 4%, rgba(163, 25, 91, 0.07) 0px, transparent 42%),
+    radial-gradient(at 92% 6%, rgba(104, 51, 191, 0.08) 0px, transparent 46%),
+    radial-gradient(at 80% 90%, rgba(242, 100, 25, 0.05) 0px, transparent 45%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(at 10% 4%, rgba(163, 25, 91, 0.16) 0px, transparent 45%),
+    radial-gradient(at 90% 8%, rgba(104, 51, 191, 0.20) 0px, transparent 50%),
+    radial-gradient(at 75% 92%, rgba(242, 100, 25, 0.09) 0px, transparent 45%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature RUAS gradient utilities */
+.ruas-gradient {
+  background: linear-gradient(135deg, #A3195B 0%, #D9381E 55%, #F26419 100%);
+}
+
+.ruas-plum-gradient {
+  background: linear-gradient(135deg, #1E0B3D 0%, #341763 55%, #4A1E6B 100%);
+}
+
+.ruas-text-gradient {
+  background: linear-gradient(125deg, #A3195B 0%, #D9381E 58%, #F26419 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px -14px rgba(42, 18, 84, 0.10);
+}
+
+.dark .glass-card {
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+}
+
+.glass-elevated {
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px -20px rgba(42, 18, 84, 0.16);
+}
+
+.dark .glass-elevated {
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Subtle dot-grid texture for hero accents */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Smooth ambient float */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(217, 56, 30, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 56, 30, 0); }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(76, 37, 143, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(76, 37, 143, 0.45);
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .glass-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    backdrop-filter: none !important;
+  }
+}

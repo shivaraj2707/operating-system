@@ -1,0 +1,14 @@
+{
+  "name": "ruas-mca-attendance-system",
+  "version": "1.0.0",
+  "description": "Student Attendance System for Ramaiah University of Applied Sciences (RUAS) — Technology Campus, Peenya — PG Program: Master of Computer Applications (MCA)",
+  "private": true,
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "install:all": "npm install --prefix server && npm install --prefix client"
+  }
+}
