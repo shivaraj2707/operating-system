@@ -201,24 +201,6 @@ export function App() {
     );
   };
 
-  const handleResetDemo = async () => {
-    if (
-      !window.confirm(
-        'Reset database back to the initial MCA 1st Year · Semester 1 sample dataset (Section A: 40, Section B: 43, Total: 83)?'
-      )
-    ) {
-      return;
-    }
-    try {
-      await api.resetDemo();
-      await loadMeta();
-      await refreshSummary();
-      notify('success', 'Sample Data Restored', 'MCA 1st Year · Semester 1 (83 students, 6 subjects) re-seeded.');
-    } catch (err: any) {
-      notify('error', 'Reset failed', err.message);
-    }
-  };
-
   if (!authChecked) {
     return <div className="min-h-screen flex items-center justify-center text-sm text-[var(--text-muted)]">Loading...</div>;
   }
@@ -313,7 +295,6 @@ export function App() {
         activeSemester={activeSemester}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onResetDemo={handleResetDemo}
       />
 
       <div className="flex-1 flex flex-col min-w-0">

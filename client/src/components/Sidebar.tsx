@@ -5,7 +5,6 @@ import {
   GraduationCap,
   History,
   LayoutDashboard,
-  RotateCcw,
   Users,
   X
 } from 'lucide-react';
@@ -19,7 +18,6 @@ interface SidebarProps {
   activeSemester: Semester | null;
   mobileOpen: boolean;
   onCloseMobile: () => void;
-  onResetDemo: () => void;
 }
 
 const NAV_ITEMS: Array<{ key: PageKey; label: string; subtitle: string; icon: typeof LayoutDashboard }> = [
@@ -36,8 +34,7 @@ function SidebarContent({
   onNavigate,
   activeBatch,
   activeSemester,
-  onCloseMobile,
-  onResetDemo
+  onCloseMobile
 }: Omit<SidebarProps, 'mobileOpen'>) {
   return (
     <div className="flex flex-col h-full bg-[#1C0B3A] text-white relative overflow-hidden">
@@ -133,20 +130,12 @@ function SidebarContent({
         })}
       </nav>
 
-      {/* Footer Info & Reset */}
+      {/* Footer Info */}
       <div className="relative p-4 border-t border-white/10 space-y-3">
         <div className="text-[11px] text-purple-200/65 leading-relaxed">
           <p className="font-semibold text-purple-100/90">Technology Campus, Peenya</p>
           <p>SQLite Persistent Backend · PG MCA</p>
         </div>
-        <button
-          type="button"
-          onClick={onResetDemo}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/12 border border-white/10 text-[11px] font-medium text-purple-200 hover:text-white transition-colors cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Reset Sample Data
-        </button>
       </div>
     </div>
   );

@@ -41,7 +41,7 @@ interface TakeAttendancePageProps {
   notify: (type: 'success' | 'error' | 'info', title: string, message?: string) => void;
 }
 
-const STATUS_ORDER: AttendanceStatus[] = ['P', 'A', 'L', 'E'];
+const STATUS_ORDER: AttendanceStatus[] = ['P', 'A'];
 
 export function TakeAttendancePage({
   batch,
@@ -145,7 +145,7 @@ export function TakeAttendancePage({
           const map = new Map(res.records.map((r) => [r.student_id, r]));
           for (const st of students) {
             const rec = map.get(st.id);
-            nextMarks[st.id] = rec?.status || 'P';
+            nextMarks[st.id] = rec?.status === 'A' ? 'A' : 'P';
             if (rec?.remark) nextRemarks[st.id] = rec.remark;
           }
         } else {
@@ -204,12 +204,6 @@ export function TakeAttendancePage({
       } else if (key === 'a') {
         setStudentStatus(target.id, 'A');
         setFocusedIdx((i) => Math.min(filteredStudents.length - 1, i + 1));
-      } else if (key === 'l') {
-        setStudentStatus(target.id, 'L');
-        setFocusedIdx((i) => Math.min(filteredStudents.length - 1, i + 1));
-      } else if (key === 'e') {
-        setStudentStatus(target.id, 'E');
-        setFocusedIdx((i) => Math.min(filteredStudents.length - 1, i + 1));
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -218,17 +212,15 @@ export function TakeAttendancePage({
 
   // Live session counters
   const liveCounts = useMemo(() => {
-    let P = 0, A = 0, L = 0, E = 0;
+    let P = 0, A = 0;
     for (const st of students) {
       const s = marks[st.id] || 'P';
       if (s === 'P') P += 1;
       else if (s === 'A') A += 1;
-      else if (s === 'L') L += 1;
-      else E += 1;
     }
-    const eff = P + A + L;
-    const pct = eff > 0 ? ((P + L) / eff) * 100 : null;
-    return { P, A, L, E, pct };
+    const eff = P + A;
+    const pct = eff > 0 ? (P / eff) * 100 : null;
+    return { P, A, pct };
   }, [students, marks]);
 
   const markAll = (status: AttendanceStatus) => {
@@ -256,7 +248,7 @@ export function TakeAttendancePage({
       }
       const next: Record<number, AttendanceStatus> = { ...marks };
       for (const r of res.records) {
-        next[r.student_id] = r.status;
+        next[r.student_id] = r.status === 'A' ? 'A' : 'P';
       }
       setMarks(next);
       notify(
@@ -589,8 +581,6 @@ export function TakeAttendancePage({
           <span>to navigate, and press</span>
           <kbd className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono-num font-bold">P</kbd>
           <kbd className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-700 dark:text-rose-300 font-mono-num font-bold">A</kbd>
-          <kbd className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono-num font-bold">L</kbd>
-          <kbd className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-700 dark:text-sky-300 font-mono-num font-bold">E</kbd>
           <span>to mark &amp; auto-advance!</span>
         </div>
       )}
@@ -605,10 +595,6 @@ export function TakeAttendancePage({
             const cardTint =
               cur === 'A'
                 ? 'border-rose-500/40 bg-rose-500/[0.04]'
-                : cur === 'L'
-                ? 'border-amber-500/40 bg-amber-500/[0.04]'
-                : cur === 'E'
-                ? 'border-sky-500/40 bg-sky-500/[0.04]'
                 : 'border-emerald-500/25';
 
             return (
@@ -645,8 +631,8 @@ export function TakeAttendancePage({
                   </span>
                 </div>
 
-                {/* One-Tap P/A/L/E Pills */}
-                <div className="grid grid-cols-4 gap-1.5">
+                {/* One-Tap P/A Pills */}
+                <div className="grid grid-cols-2 gap-1.5">
                   {STATUS_ORDER.map((code) => {
                     const meta = statusMeta(code);
                     const active = cur === code;
@@ -781,12 +767,6 @@ export function TakeAttendancePage({
               <span className="font-mono-num font-bold text-sm text-rose-600 dark:text-rose-400">
                 {liveCounts.A} A
               </span>
-            </div>
-            <div className="text-xs font-mono-num font-bold text-amber-600 dark:text-amber-400">
-              {liveCounts.L} L
-            </div>
-            <div className="text-xs font-mono-num font-bold text-sky-600 dark:text-sky-400">
-              {liveCounts.E} E
             </div>
             <div className="hidden sm:block h-5 w-px bg-[var(--border-subtle)]" />
             <div className="text-xs font-semibold">
